@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: genius-kiran-5e1749a3c7-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-3e912b-coll-734c42fde1624199926c59b885ac806e/ # e.g. /infallible-naveen-... genius-kiran-5e1749a3c7/
+  scaleTargetRef:
+    name: genius-kiran-5e1749a3c7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: genius-kiran-5e1749a3c7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
